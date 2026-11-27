@@ -1,0 +1,135 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import 'tailwindcss';
+
+/*
+ * PALET WARNA MJA COFFEE
+ * Ubah nilai di blok @theme ini saja. Semua class (bg-wine, text-amber,
+ * border-line, dst.) otomatis ikut berubah.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  --color-night: #120b09;
+  --color-night-soft: #1c110d;
+  --color-wine: #6e1d14;
+  --color-wine-bright: #8b2a1f;
+  --color-amber: #e0a25a;
+  --color-copper: #b5651d;
+  --color-cream: #f3e3c3;
+  --color-paper: #f6ead2;
+  --color-ink: #2a1810;
+  --color-muted: #b9a58b;
+  --color-line: #3a2a22;
+  --color-on-amber: #1a0f0b;
+  --color-footer: #0b0605;
+
+  /* breakpoint md disamakan dengan HTML asli (860px) */
+  --breakpoint-md: 53.75rem;
+
+  --animate-badge-spin: badge-spin 26s linear infinite;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes badge-spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* keyframes animasi masuk (di luar @theme supaya selalu ikut ter-build) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* 16px sampai layar 1920px, lalu ikut membesar di layar lebih besar (maksimal 40px) */
+    font-size: clamp(16px, 0.8334vw, 40px);
+  }
+  body { @apply bg-night font-sans leading-relaxed text-cream antialiased; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[100rem] px-[clamp(1.25rem,5vw,4rem)]; }
+  .eyebrow { @apply text-xs uppercase tracking-[.3em]; }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center gap-2 border border-amber px-[1.875rem] py-3.5 text-[0.8125rem] uppercase tracking-[.14em] transition duration-300 hover:bg-amber hover:text-on-amber;
+  }
+  .btn-fill {
+    @apply bg-amber text-on-amber hover:border-cream hover:bg-cream;
+    &::after { content: '→'; transition: transform .25s; }
+    &:hover::after { transform: translateX(5px); }
+  }
+  .btn-ink { @apply border-ink text-ink hover:bg-ink hover:text-cream; }
+
+  .nav-link {
+    @apply relative py-1.5 text-muted transition-colors duration-200 hover:text-cream after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-amber after:transition-all after:duration-300 after:content-[''] hover:after:w-full;
+  }
+
+  /* wadah foto: positioned + overflow hidden (bisa ditimpa absolute/relative dari luar) */
+  .photo { position: relative; overflow: hidden; }
+
+  /* tekstur grain */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .28;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .hero-bg {
+    background:
+      radial-gradient(circle at 18% 28%, rgb(224 162 90 / .5) 0 5%, transparent 6%),
+      radial-gradient(circle at 78% 22%, rgb(224 162 90 / .4) 0 7%, transparent 8%),
+      radial-gradient(circle at 88% 68%, rgb(194 86 47 / .45) 0 4%, transparent 5%),
+      radial-gradient(circle at 10% 75%, rgb(139 42 31 / .6) 0 8%, transparent 9%),
+      radial-gradient(circle at 60% 85%, rgb(224 162 90 / .3) 0 5%, transparent 6%),
+      radial-gradient(80% 80% at 50% 40%, #3a1810, var(--color-night));
+  }
+
+  .bg-quote {
+    background:
+      linear-gradient(rgb(110 29 20 / .92), rgb(110 29 20 / .92)),
+      radial-gradient(circle at 20% 30%, var(--color-amber), transparent 50%);
+  }
+
+  /* ANIMASI MASUK SAAT HALAMAN DIMUAT (hero, dll.)
+   * Jeda diatur per elemen lewat variabel --d, contoh: style="--d: .3s" */
+  .rise {
+    animation: rise 1s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  .fade-in {
+    animation: fade-in 1.4s ease-out both;
+    animation-delay: var(--d, 0s);
+  }
+
+  /* animasi muncul saat di-scroll (dipakai v-reveal); --d juga berlaku di sini */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--d, 0s);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise, .fade-in { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+}
