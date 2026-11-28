@@ -24,17 +24,17 @@ const features: Feature[] = [
     <div class="wrap grid items-center gap-18 md:grid-cols-2">
       <div v-reveal class="relative h-[400px] md:h-[520px]">
         <PhotoCard
-          :src="photos.bangunan"
-          alt="Tampak depan MJA Coffee"
-          caption="Somewhere in Renon."
-          class="absolute left-0 top-0 h-[78%] w-[68%] rounded-b-[4px] rounded-t-full border-8 border-paper shadow-[0_24px_50px_rgba(42,24,16,.3)]"
-        />
-        <PhotoCard
-          :src="photos.mesinEspresso"
-          alt="Mesin espresso MJA Coffee"
-          caption="Shoot the breeze."
-          class="absolute bottom-0 right-0 h-1/2 w-[52%] border-8 border-paper shadow-[0_24px_50px_rgba(42,24,16,.3)]"
-        />
+  :src="photos.bangunan"
+  alt="Tampak depan MJA Coffee"
+  caption="Somewhere in Renon."
+  class="absolute left-0 top-0 isolate z-0 h-[78%] w-[68%] rounded-b-[4px] rounded-t-full border-8 border-paper shadow-[0_24px_50px_rgba(42,24,16,.3)]"
+/>
+<PhotoCard
+  :src="photos.mesinEspresso"
+  alt="Mesin espresso MJA Coffee"
+  caption="Shoot the breeze."
+  class="absolute bottom-0 right-0 isolate z-10 h-1/2 w-[52%] border-8 border-paper shadow-[0_24px_50px_rgba(42,24,16,.3)]"
+/>
       </div>
 
       <div v-reveal>
