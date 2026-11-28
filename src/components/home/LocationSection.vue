@@ -21,7 +21,7 @@ const rows: InfoRow[] = [
   { icon: Clock, label: 'Jam Buka', value: contact.hours },
   { icon: Phone, label: 'WhatsApp', value: contact.whatsappDisplay, href: contact.whatsappUrl, external: true },
   { icon: Mail, label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
-  { icon: InstagramIcon, label: 'Instagram', value: contact.instagramHandle },
+  { icon: InstagramIcon, label: 'Instagram', value: contact.instagramHandle, href: contact.instagramUrl, external: true },
 ]
 </script>
 
@@ -62,14 +62,14 @@ const rows: InfoRow[] = [
           target="_blank"
           rel="noopener"
           aria-label="Buka MJA Coffee Bali di Google Maps"
-          class="group relative block aspect-[1.1] overflow-hidden border border-line transition-colors hover:border-amber"
+          class="group relative block aspect-[1.1] overflow-hidden border border-line transition-colors duration-300 hover:border-amber"
         >
-          <PhotoCard :src="photos.bangunan" alt="Tampak depan MJA Coffee" position="55% 60%" class="absolute inset-0" />
-          <span
-            class="absolute inset-x-4 bottom-4 z-[3] flex items-center justify-center gap-2.5 border border-amber bg-night/85 p-3.5 text-xs uppercase tracking-[.16em] backdrop-blur-sm"
-          >
-            <MapPin class="size-[18px] text-amber" :stroke-width="1.6" />Buka di Google Maps
-          </span>
+          <PhotoCard
+            :src="photos.bangunan"
+            alt="Tampak depan MJA Coffee"
+            position="55% 60%"
+            class="absolute inset-0 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-[1.04]"
+          />
         </a>
       </div>
     </div>
