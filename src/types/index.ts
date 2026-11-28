@@ -57,7 +57,8 @@ export interface GalleryItem {
   alt: string
   caption: string
   position?: string
-  span?: 'large' | 'wide'
+  span?: 'large' | 'wide' | 'full'
+  video?: string
 }
 
 export interface InstagramPost {
