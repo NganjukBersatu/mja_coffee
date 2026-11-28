@@ -1,26 +1,62 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { Coffee } from 'lucide-vue-next'
+import { Coffee, MapPin } from 'lucide-vue-next'
 </script>
 
 <template>
+  <!--
+    Semua class desktop di bawah ini SAMA PERSIS dengan kode asli.
+    Perubahan mobile hanya ditambahkan lewat varian `max-md:` (aktif di bawah 768px),
+    jadi tidak ada satu pun properti desktop yang ditimpa.
+  -->
   <section
-    class="hero-bg grain relative grid min-h-[calc(100vh-120px)] place-items-center overflow-hidden text-center before:absolute before:inset-0 before:backdrop-blur-[34px] before:content-['']"
+    class="hero-bg grain relative grid min-h-[calc(100vh-120px)] place-items-center overflow-hidden text-center before:absolute before:inset-0 before:backdrop-blur-[34px] before:content-[''] max-md:flex max-md:min-h-[calc(100svh-62px)] max-md:flex-col max-md:items-stretch max-md:justify-between max-md:text-left"
   >
-    <div class="relative px-6 py-16">
+    <!-- MOBILE ONLY: pill di atas -->
+    <div class="relative px-6 pb-10 pt-5 md:hidden">
+      <span
+        class="inline-flex min-h-8 items-center gap-2 rounded-full border border-amber/50 bg-black/40 px-3.5 text-[11px] font-medium uppercase tracking-[1.8px] text-amber"
+      >
+        <span class="size-1.5 rounded-full bg-amber" aria-hidden="true"></span>
+        Somewhere in Bali
+      </span>
+    </div>
+
+    <div class="relative px-6 py-16 max-md:pb-7 max-md:pt-0">
       <p class="eyebrow rise text-amber">Makmur Jaya Abadi · Renon, Bali</p>
       <h1
-        class="rise my-5 font-serif text-[clamp(56px,10vw,132px)] font-medium italic leading-[1.05]"
+        class="rise my-5 font-serif text-[clamp(56px,10vw,132px)] font-medium italic leading-[1.05] max-md:mb-4 max-md:mt-3 max-md:text-[64px] max-md:leading-[0.95]"
         style="--d: 0.15s"
       >
-        Bali Street <em class="text-amber">Kalcer.</em>
+        Bali<br class="md:hidden" /> Street<br class="md:hidden" /> <em class="text-amber">Kalcer.</em>
       </h1>
-      <p class="rise mx-auto max-w-[480px] text-[17px] text-muted" style="--d: 0.35s">
-        Kopi yang pelan, obrolan yang panjang, dan malam yang terasa seperti film. Somewhere in Bali.
+      <p
+        class="rise mx-auto max-w-[480px] text-[17px] text-muted max-md:mx-0 max-md:max-w-[300px] max-md:text-[15px] max-md:leading-[1.6]"
+        style="--d: 0.35s"
+      >
+        Kopi yang pelan, obrolan yang panjang, dan malam yang terasa seperti film.<span class="max-md:hidden"> Somewhere in Bali.</span>
       </p>
-      <div class="rise mt-9 flex flex-wrap justify-center gap-3.5" style="--d: 0.55s">
-        <RouterLink to="/menu" class="btn btn-fill">Lihat Menu</RouterLink>
-        <RouterLink to="/#lokasi" class="btn">Temukan Kami</RouterLink>
+
+      <!-- MOBILE ONLY: alamat singkat -->
+      <p class="rise mt-4 flex items-center gap-2 text-[13px] text-muted md:hidden" style="--d: 0.45s">
+        <MapPin class="size-4 shrink-0 text-amber" :stroke-width="1.6" aria-hidden="true" />
+        Jl. Tukad Badung 101, Renon, Denpasar
+      </p>
+
+      <div
+        class="rise mt-9 flex flex-wrap justify-center gap-3.5 max-md:mt-6 max-md:flex-col max-md:flex-nowrap max-md:items-stretch max-md:gap-2.5"
+        style="--d: 0.55s"
+      >
+        <RouterLink
+          to="/menu"
+          class="btn btn-fill max-md:min-h-[50px] max-md:justify-center max-md:text-center"
+          >Lihat Menu</RouterLink
+        >
+        <RouterLink
+          to="/#lokasi"
+          class="btn max-md:min-h-[50px] max-md:justify-center max-md:text-center"
+          >Temukan Kami</RouterLink
+        >
       </div>
     </div>
 
