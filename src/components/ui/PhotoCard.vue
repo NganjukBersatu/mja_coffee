@@ -5,6 +5,7 @@ withDefaults(
     alt: string
     caption?: string | undefined
     position?: string | undefined
+    video?: string | undefined
     /** true = tanpa filter sepia dan grain (untuk foto Instagram) */
     raw?: boolean
   }>(),
@@ -14,7 +15,21 @@ withDefaults(
 
 <template>
   <figure class="photo" :class="{ grain: !raw }">
+    <video
+      v-if="video"
+      :src="video"
+      :poster="src"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      class="absolute inset-0 size-full object-cover"
+      :class="raw ? '' : 'sepia-[.28] saturate-[1.1] contrast-[1.05] brightness-[.92]'"
+      :style="{ objectPosition: position }"
+    />
     <img
+      v-else
       :src="src"
       :alt="alt"
       loading="lazy"
