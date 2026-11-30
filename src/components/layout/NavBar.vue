@@ -58,7 +58,6 @@ const isActive = (to: string): boolean => {
   return route.path === to
 }
 
-const activeClass = 'text-cream after:w-full'
 
 onMounted(() => {
   window.addEventListener('scroll', updateActive, { passive: true })
