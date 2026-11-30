@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { Coffee, MapPin } from 'lucide-vue-next'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -34,7 +37,7 @@ import { Coffee, MapPin } from 'lucide-vue-next'
         class="rise mx-auto max-w-[480px] text-[17px] text-muted max-md:mx-0 max-md:max-w-[300px] max-md:text-[15px] max-md:leading-[1.6]"
         style="--d: 0.35s"
       >
-        Kopi yang pelan, obrolan yang panjang, dan malam yang terasa seperti film.<span class="max-md:hidden"> Somewhere in Bali.</span>
+        {{ t('hero.subtitle') }}<span class="max-md:hidden"> Somewhere in Bali.</span>
       </p>
 
       <!-- MOBILE ONLY: alamat singkat -->
@@ -50,12 +53,12 @@ import { Coffee, MapPin } from 'lucide-vue-next'
         <RouterLink
           to="/menu"
           class="btn btn-fill max-md:min-h-[50px] max-md:justify-center max-md:text-center"
-          >Lihat Menu</RouterLink
+          >{{ t('hero.ctaMenu') }}</RouterLink
         >
         <RouterLink
           to="/#lokasi"
           class="btn max-md:min-h-[50px] max-md:justify-center max-md:text-center"
-          >Temukan Kami</RouterLink
+          >{{ t('hero.ctaFind') }}</RouterLink
         >
       </div>
     </div>

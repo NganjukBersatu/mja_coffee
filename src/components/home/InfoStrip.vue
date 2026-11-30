@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { stripItems } from '@/data/site'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -12,8 +15,8 @@ import { stripItems } from '@/data/site'
     >
       <component :is="item.icon" class="size-[22px] shrink-0 text-amber" :stroke-width="1.6" />
       <span>
-        <b class="block font-medium text-cream">{{ item.title }}</b>
-        {{ item.text }}
+        <b class="block font-medium text-cream">{{ t(`strip.${index}.title`) }}</b>
+        {{ t(`strip.${index}.text`) }}
       </span>
     </div>
   </div>
