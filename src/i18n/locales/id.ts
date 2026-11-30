@@ -11,10 +11,22 @@ export default {
     menu: 'Menu',
     gallery: 'Galeri',
     location: 'Lokasi',
+    visit: 'Kunjungi Kami',
+    openMenu: 'Buka menu',
+    closeMenu: 'Tutup menu',
+    navAria: 'Menu navigasi',
+  },
+
+  footer: {
+    tagline: '{company}. Bali Street Kalcer, tempat kopi, obrolan, dan malam yang pelan.',
+    explore: 'Jelajahi',
+    contact: 'Kontak',
+    hours: 'Jam Buka',
+    openDays: 'Senin – Minggu',
   },
 
   hero: {
-    subtitle: 'Kopi yang pelan, obrolan yang panjang, dan malam yang terasa seperti film.',
+    subtitle: 'Kopi yang pelan, obrolan yang panjang, dan malam yang terasa seperti film. Somewhere in Bali, tempat warga lokal dan wisatawan berbagi meja yang sama.',
     ctaMenu: 'Lihat Menu',
     ctaFind: 'Temukan Kami',
   },
@@ -57,6 +69,13 @@ export default {
     viewAria: '{alt}, lihat di Instagram',
     follow: 'Ikuti {handle}',
     alts: ['Postingan MJA: Bali Street Kalcer', 'Postingan MJA: favorite therapy', 'Postingan MJA: shoot the breeze'],
+  },
+
+  homeMenu: {
+    eyebrow: '02 — Menu',
+    headingStart: 'Menu',
+    headingEm: 'favorit kami.',
+    cta: 'Lihat menu lengkap',
   },
 
   location: {

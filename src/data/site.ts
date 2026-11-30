@@ -25,7 +25,6 @@ export const contact: ContactInfo = {
 export const navLinks: NavLink[] = [
   { label: 'Beranda', to: '/' },
   { label: 'Tentang', to: '/#tentang' },
-  { label: 'Menu', to: '/menu' },
   { label: 'Galeri', to: '/#galeri' },
   { label: 'Lokasi', to: '/#lokasi' },
 ]
