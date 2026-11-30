@@ -43,6 +43,8 @@ export interface MenuItem {
   description: string
   /** dalam Rupiah; null = belum diisi */
   price: number | null
+nameEn: string
+descriptionEn: string
 }
 
 export interface MenuCategory {

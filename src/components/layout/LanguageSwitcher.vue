@@ -1,3 +1,4 @@
+```vue
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { setLocale, SUPPORTED_LOCALES } from '@/i18n'

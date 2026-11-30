@@ -15,12 +15,14 @@ const router = createRouter({
       component: () => import('@/views/HomeView.vue'),
       meta: { title: 'MJA Coffee — Bali Street Kalcer' },
     },
-    {
-      path: '/menu',
-      name: 'menu',
-      component: () => import('@/views/MenuView.vue'),
-      meta: { title: 'Menu — MJA Coffee' },
-    },
+    // Halaman menu dimatikan sementara. Untuk mengaktifkan lagi, hapus tanda komentar.
+    // Selama dimatikan, /menu otomatis diarahkan ke beranda oleh route di bawah.
+    // {
+    //   path: '/menu',
+    //   name: 'menu',
+    //   component: () => import('@/views/MenuView.vue'),
+    //   meta: { title: 'Menu — MJA Coffee' },
+    // },
     // alamat yang tidak dikenal kembali ke beranda, bukan halaman kosong
     { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },
   ],

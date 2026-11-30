@@ -10,8 +10,6 @@ import { navLinks } from '@/data/site'
 const { t } = useI18n()
 const route = useRoute()
 const isOpen = ref<boolean>(false)
-const leftLinks = navLinks.slice(0, 3)
-const rightLinks = navLinks.slice(3)
 
 // hanya link tanpa hash yang diberi status aktif
 const isActive = (to: string): boolean => !to.includes('#') && route.path === to
@@ -39,22 +37,18 @@ watch(
 
 <template>
   <header class="sticky top-0 z-20 border-b border-line bg-night/90 backdrop-blur-md">
-    <div class="wrap grid h-[76px] grid-cols-[48px_1fr_48px] items-center md:h-[92px] md:grid-cols-[1fr_auto_1fr]">
-      <ul class="hidden gap-8.5 text-xs uppercase tracking-[.22em] md:flex">
-        <li v-for="link in leftLinks" :key="link.to">
+    <div class="wrap flex h-[76px] items-center justify-between md:h-[92px]">
+      <!-- logo di kiri -->
+      <RouterLink to="/" aria-label="MJA Coffee" class="shrink-0">
+        <MjaLogo class="h-[32px] w-auto text-cream md:h-[36px]" />
+      </RouterLink>
+
+      <!-- semua menu di kanan (desktop) -->
+      <ul class="hidden items-center gap-8.5 text-xs uppercase tracking-[.22em] md:flex">
+        <li v-for="link in navLinks" :key="link.to">
           <RouterLink :to="link.to" class="nav-link" :class="{ 'text-cream after:w-full': isActive(link.to) }">
             {{ navLabel(link) }}
           </RouterLink>
-        </li>
-      </ul>
-
-      <RouterLink to="/" aria-label="MJA Coffee" class="col-start-2 justify-self-center md:col-auto">
-        <MjaLogo class="h-[42px] w-auto text-cream md:h-[50px]" />
-      </RouterLink>
-
-      <ul class="hidden items-center justify-end gap-8.5 text-xs uppercase tracking-[.22em] md:flex">
-        <li v-for="link in rightLinks" :key="link.to">
-          <RouterLink :to="link.to" class="nav-link">{{ navLabel(link) }}</RouterLink>
         </li>
         <li>
           <LanguageSwitcher />
@@ -64,16 +58,20 @@ watch(
         </li>
       </ul>
 
-      <button
-        type="button"
-        class="col-start-3 row-start-1 cursor-pointer justify-self-end text-cream md:hidden"
-        :aria-expanded="isOpen"
-        :aria-label="isOpen ? t('nav.closeMenu') : t('nav.openMenu')"
-        @click="isOpen = !isOpen"
-      >
-        <X v-if="isOpen" class="size-[26px]" :stroke-width="1.6" />
-        <Menu v-else class="size-[26px]" :stroke-width="1.6" />
-      </button>
+      <!-- mobile: pilihan bahasa langsung terlihat di bar atas, di samping tombol menu -->
+      <div class="flex items-center gap-4 md:hidden">
+        <LanguageSwitcher />
+        <button
+          type="button"
+          class="cursor-pointer text-cream"
+          :aria-expanded="isOpen"
+          :aria-label="isOpen ? t('nav.closeMenu') : t('nav.openMenu')"
+          @click="isOpen = !isOpen"
+        >
+          <X v-if="isOpen" class="size-[26px]" :stroke-width="1.6" />
+          <Menu v-else class="size-[26px]" :stroke-width="1.6" />
+        </button>
+      </div>
     </div>
 
     <nav v-show="isOpen" class="grid border-b border-line bg-night md:hidden" :aria-label="t('nav.navAria')">
@@ -85,10 +83,6 @@ watch(
       >
         {{ navLabel(link) }}
       </RouterLink>
-      <!-- tombol bahasa untuk mobile -->
-      <div class="border-t border-line px-6 py-[18px]">
-        <LanguageSwitcher />
-      </div>
     </nav>
   </header>
 </template>

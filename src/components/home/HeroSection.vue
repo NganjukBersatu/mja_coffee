@@ -1,84 +1,103 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { Coffee, MapPin } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
+import heroPhoto from '@/assets/foto/hero.jpg'
 
 const { t } = useI18n()
 </script>
 
 <template>
   <!--
-    Semua class desktop di bawah ini SAMA PERSIS dengan kode asli.
-    Perubahan mobile hanya ditambahkan lewat varian `max-md:` (aktif di bawah 768px),
-    jadi tidak ada satu pun properti desktop yang ditimpa.
+    Mobile: section jadi kolom penuh. Baris lokasi (eyebrow) menempel di atas
+    (tepat di bawah navbar), sisanya (judul, deskripsi, tombol) turun ke bawah
+    lewat mb-auto pada eyebrow.
   -->
   <section
-    class="hero-bg grain relative grid min-h-[calc(100vh-120px)] place-items-center overflow-hidden text-center before:absolute before:inset-0 before:backdrop-blur-[34px] before:content-[''] max-md:flex max-md:min-h-[calc(100svh-62px)] max-md:flex-col max-md:items-stretch max-md:justify-between max-md:text-left"
+    class="relative flex min-h-[calc(100vh-120px)] items-center overflow-hidden bg-night py-[70px] text-cream max-md:min-h-[calc(100svh-62px)] max-md:flex-col max-md:items-stretch max-md:pb-14 max-md:pt-6"
   >
-    <!-- MOBILE ONLY: pill di atas -->
-    <div class="relative px-6 pb-10 pt-5 md:hidden">
-      <span
-        class="inline-flex min-h-8 items-center gap-2 rounded-full border border-amber/50 bg-black/40 px-3.5 text-[11px] font-medium uppercase tracking-[1.8px] text-amber"
-      >
-        <span class="size-1.5 rounded-full bg-amber" aria-hidden="true"></span>
-        Somewhere in Bali
-      </span>
+    <!--
+      Foto latar memenuhi seluruh hero.
+      Desktop: versi blur untuk suasana + versi tajam yang hanya terlihat di area orangnya.
+      Mobile: cukup satu foto yang digeser supaya orangnya tetap kelihatan.
+    -->
+    <div class="hero-photo pointer-events-none absolute inset-0" aria-hidden="true">
+      <img :src="heroPhoto" alt="" class="hero-photo-blur absolute inset-0 size-full object-cover max-md:hidden" />
+      <img :src="heroPhoto" alt="" class="hero-photo-sharp absolute inset-0 size-full object-cover" />
     </div>
 
-    <div class="relative px-6 py-16 max-md:pb-7 max-md:pt-0">
-      <p class="eyebrow rise text-amber">Makmur Jaya Abadi · Renon, Bali</p>
-      <h1
-        class="rise my-5 font-serif text-[clamp(56px,10vw,132px)] font-medium italic leading-[1.05] max-md:mb-4 max-md:mt-3 max-md:text-[64px] max-md:leading-[0.95]"
-        style="--d: 0.15s"
-      >
-        Bali<br class="md:hidden" /> Street<br class="md:hidden" /> <em class="text-amber">Kalcer.</em>
-      </h1>
-      <p
-        class="rise mx-auto max-w-[480px] text-[17px] text-muted max-md:mx-0 max-md:max-w-[300px] max-md:text-[15px] max-md:leading-[1.6]"
-        style="--d: 0.35s"
-      >
-        {{ t('hero.subtitle') }}<span class="max-md:hidden"> Somewhere in Bali.</span>
-      </p>
-
-      <!-- MOBILE ONLY: alamat singkat -->
-      <p class="rise mt-4 flex items-center gap-2 text-[13px] text-muted md:hidden" style="--d: 0.45s">
-        <MapPin class="size-4 shrink-0 text-amber" :stroke-width="1.6" aria-hidden="true" />
-        Jl. Tukad Badung 101, Renon, Denpasar
-      </p>
-
-      <div
-        class="rise mt-9 flex flex-wrap justify-center gap-3.5 max-md:mt-6 max-md:flex-col max-md:flex-nowrap max-md:items-stretch max-md:gap-2.5"
-        style="--d: 0.55s"
-      >
-        <RouterLink
-          to="/menu"
-          class="btn btn-fill max-md:min-h-[50px] max-md:justify-center max-md:text-center"
-          >{{ t('hero.ctaMenu') }}</RouterLink
+    <div class="wrap relative z-[2] w-full max-md:flex max-md:flex-1 max-md:flex-col">
+      <!-- max-md:contents: di mobile anak-anaknya jadi item langsung dari .wrap -->
+      <div class="max-w-[900px] max-md:contents">
+        <p class="eyebrow rise text-amber max-md:mb-auto">Makmur Jaya Abadi · Renon, Bali</p>
+        <h1
+          class="rise my-[18px] font-serif text-[clamp(52px,7.5vw,104px)] font-medium italic leading-[.98]"
+          style="--d: 0.15s"
         >
-        <RouterLink
-          to="/#lokasi"
-          class="btn max-md:min-h-[50px] max-md:justify-center max-md:text-center"
-          >{{ t('hero.ctaFind') }}</RouterLink
-        >
+          Bali Street <em class="text-amber">Kalcer.</em>
+        </h1>
+        <p class="rise mb-[30px] max-w-[470px] leading-[1.75] text-muted" style="--d: 0.35s">
+          {{ t('hero.subtitle') }}
+        </p>
+
+        <div class="rise flex flex-wrap gap-3" style="--d: 0.55s">
+          <!-- tombol menu dimatikan sementara (halaman /menu nonaktif). Ganti false jadi true untuk mengaktifkan lagi. -->
+          <RouterLink v-if="false" to="/menu" class="btn btn-fill">{{ t('hero.ctaMenu') }}</RouterLink>
+          <RouterLink to="/#lokasi" class="btn">{{ t('hero.ctaFind') }}</RouterLink>
+        </div>
       </div>
-    </div>
-
-    <div
-      class="fade-in absolute bottom-[12%] right-[7%] hidden size-32 md:block"
-      style="--d: 0.9s"
-      aria-hidden="true"
-    >
-      <svg class="size-full animate-badge-spin motion-reduce:animate-none" viewBox="0 0 120 120">
-        <defs>
-          <path id="badge-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
-        </defs>
-        <text class="fill-amber font-sans text-[9px] tracking-[2px]">
-          <textPath href="#badge-ring" textLength="285" lengthAdjust="spacing">
-            BALI STREET KALCER • RENON • DENPASAR •
-          </textPath>
-        </text>
-      </svg>
-      <Coffee class="absolute left-1/2 top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 text-amber" :stroke-width="1.4" />
     </div>
   </section>
 </template>
+
+<style scoped>
+/* titik fokus foto: posisi orang di dalam foto (kiri-kanan, atas-bawah) */
+.hero-photo img {
+  object-position: 74% 40%;
+}
+
+/* versi blur: latar yang lembut dan agak gelap */
+.hero-photo-blur {
+  filter: blur(10px) brightness(0.7) saturate(1.1);
+  transform: scale(1.06);
+}
+
+/* versi tajam: hanya area orang yang terlihat jelas (desktop) */
+@media (min-width: 768px) {
+  .hero-photo-sharp {
+    -webkit-mask-image: radial-gradient(ellipse 27% 85% at 73% 55%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 27% 85% at 73% 55%, #000 55%, transparent 100%);
+  }
+}
+
+/* gradasi gelap (warna latar hero) supaya foto menyatu dan teks tetap terbaca */
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      var(--color-night) 0%,
+      color-mix(in srgb, var(--color-night) 80%, transparent) 25%,
+      transparent 58%
+    ),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-night) 80%, transparent), transparent 30%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-night) 60%, transparent), transparent 25%);
+}
+
+/* mobile: foto sedikit diredupkan dan bagian bawah lebih gelap untuk teks */
+@media (max-width: 767px) {
+  .hero-photo {
+    opacity: 0.75;
+  }
+  .hero-photo::after {
+    background: linear-gradient(
+      0deg,
+      var(--color-night) 0%,
+      color-mix(in srgb, var(--color-night) 85%, transparent) 45%,
+      color-mix(in srgb, var(--color-night) 20%, transparent) 75%,
+      color-mix(in srgb, var(--color-night) 50%, transparent) 100%
+    );
+  }
+}
+</style>

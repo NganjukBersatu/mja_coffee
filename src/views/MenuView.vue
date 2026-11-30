@@ -1,22 +1,31 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import MenuItemRow from '@/components/menu/MenuItemRow.vue'
 import PhotoCard from '@/components/ui/PhotoCard.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { vReveal } from '@/directives/reveal'
-import { menuCategories } from '@/data/menu'
+import { menuCategories, localizeItem } from '@/data/menu'
+import { msgKey } from '@/i18n'
 import type { MenuCategoryKey } from '@/types'
+
+const { t, locale } = useI18n()
 
 const activeKey = ref<MenuCategoryKey>('kopi')
 const activeCategory = computed(() => menuCategories.find((category) => category.key === activeKey.value))
+
+// nama & deskripsi menu mengikuti bahasa yang aktif
+const localizedItems = computed(
+  () => activeCategory.value?.items.map((item) => localizeItem(item, locale.value)) ?? [],
+)
 </script>
 
 <template>
   <section class="py-18 md:py-28">
     <div class="wrap">
-      <SectionHeading v-reveal centered eyebrow="02 — Menu Kami">
+      <SectionHeading v-reveal centered :eyebrow="t('menu.eyebrow')">
         Favorite <em>therapy.</em>
-        <template #description>Pilih kategori untuk melihat menu.</template>
+        <template #description>{{ t('menu.description') }}</template>
       </SectionHeading>
 
       <div class="mb-12 flex flex-wrap justify-center gap-2.5" role="tablist">
@@ -34,7 +43,7 @@ const activeCategory = computed(() => menuCategories.find((category) => category
           "
           @click="activeKey = category.key"
         >
-          {{ category.label }}
+          {{ t(`menu.categories.${msgKey(category.key)}`) }}
         </button>
       </div>
 
@@ -51,10 +60,10 @@ const activeCategory = computed(() => menuCategories.find((category) => category
           :position="activeCategory.photo.position"
           class="order-first min-h-[280px] border border-line md:order-none md:col-start-2 md:row-span-4 md:row-start-1 md:min-h-[340px]"
         />
-        <MenuItemRow v-for="item in activeCategory.items" :key="item.name" :item="item" />
+        <MenuItemRow v-for="item in localizedItems" :key="item.nameEn" :item="item" />
       </div>
 
-      <p class="mt-9 text-center text-xs opacity-60">* Menu dan harga contoh. Ganti sesuai menu asli.</p>
+      <p class="mt-9 text-center text-xs opacity-60">{{ t('menu.note') }}</p>
     </div>
   </section>
 </template>
