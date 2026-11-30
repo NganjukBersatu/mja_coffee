@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { Menu, X } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
@@ -13,8 +13,65 @@ const isOpen = ref<boolean>(false)
 const leftLinks = navLinks.slice(0, 3)
 const rightLinks = navLinks.slice(3)
 
-// hanya link tanpa hash yang diberi status aktif
-const isActive = (to: string): boolean => !to.includes('#') && route.path === to
+// id section yang sedang terlihat ('' = paling atas / Beranda)
+const activeId = ref<string>('')
+
+// ambil id dari link yang punya hash, contoh '/#galeri' -> 'galeri'
+const sectionIds: string[] = navLinks
+  .filter((link) => link.to.includes('#'))
+  .map((link) => link.to.split('#')[1] ?? '')
+  .filter(Boolean)
+
+const OFFSET = 140 // jarak dari atas layar (tinggi navbar + sedikit ruang)
+
+function updateActive(): void {
+  if (route.path !== '/') {
+    activeId.value = ''
+    return
+  }
+
+  // kalau sudah mentok di bawah halaman, aktifkan section terakhir
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+  if (atBottom && sectionIds.length) {
+    activeId.value = sectionIds[sectionIds.length - 1] ?? ''
+    return
+  }
+
+  let current = ''
+  let closest = -Infinity
+  for (const id of sectionIds) {
+    const el = document.getElementById(id)
+    if (!el) continue
+    const top = el.getBoundingClientRect().top
+    if (top <= OFFSET && top > closest) {
+      closest = top
+      current = id
+    }
+  }
+  activeId.value = current
+}
+
+const isActive = (to: string): boolean => {
+  if (to.includes('#')) {
+    const id = to.split('#')[1]
+    return route.path === '/' && activeId.value === id
+  }
+  if (to === '/') return route.path === '/' && activeId.value === ''
+  return route.path === to
+}
+
+const activeClass = 'text-cream after:w-full'
+
+onMounted(() => {
+  window.addEventListener('scroll', updateActive, { passive: true })
+  window.addEventListener('resize', updateActive)
+  nextTick(updateActive)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', updateActive)
+  window.removeEventListener('resize', updateActive)
+})
 
 // label menu diambil dari file terjemahan berdasarkan alamat link-nya
 const navKeys: Record<string, string> = {
@@ -33,6 +90,7 @@ watch(
   () => route.fullPath,
   () => {
     isOpen.value = false
+    nextTick(updateActive)
   },
 )
 </script>
@@ -81,7 +139,8 @@ watch(
         v-for="link in navLinks"
         :key="link.to"
         :to="link.to"
-        class="border-t border-line px-6 py-[18px] text-[13px] uppercase tracking-[.2em] text-muted hover:text-amber"
+        class="border-t border-line px-6 py-[18px] text-[13px] uppercase tracking-[.2em] hover:text-amber"
+        :class="isActive(link.to) ? 'text-cream' : 'text-muted'"
       >
         {{ navLabel(link) }}
       </RouterLink>
