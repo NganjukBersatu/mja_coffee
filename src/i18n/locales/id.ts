@@ -157,11 +157,4 @@ export default {
     },
   },
 
-  footer: {
-  tagline: '{company} — kopi, teman, dan malam yang panjang di Bali.',
-  explore: 'Jelajahi',
-  contact: 'Kontak',
-  hours: 'Jam Buka',
-  openDays: 'Setiap hari',
-},
 }
