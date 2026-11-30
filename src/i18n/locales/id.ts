@@ -41,25 +41,28 @@ export default {
     eyebrow: '01 — Cerita Kami',
     headingStart: 'Lebih dari sekadar',
     headingEm: 'secangkir kopi.',
-    body: 'MJA lahir dari kecintaan pada kopi dan suasana jalanan Bali yang hangat. Di sini, setiap cangkir adalah alasan untuk duduk lebih lama dan bertemu orang-orang yang tepat.',
+    body: 'MJA lahir dari kecintaan pada kopi dan suasana jalanan Bali yang hangat. Di sini, setiap cangkir adalah alasan untuk duduk lebih lama dan bertemu orang-orang yang tepat, entah kamu tinggal di dekat sini atau datang dari belahan dunia lain.',
     features: [
-      { title: 'Racikan yang jujur', text: 'Sederhana, pekat, dan konsisten.' },
-      { title: 'Suasana yang sinematik', text: 'Lampu hangat dan malam yang pelan.' },
+      { title: 'Racikan yang jujur', text: 'Sederhana, pekat, dan konsisten.', short: 'Sederhana dan pekat.' },
+      { title: 'Suasana yang sinematik', text: 'Lampu hangat dan malam yang pelan.', short: 'Lampu hangat.' },
+      { title: 'Semua diterima', text: 'Warga lokal, ekspat, dan wisatawan.', short: 'Lokal dan wisatawan.' },
+      { title: 'Buka sampai tengah malam', text: 'Setiap hari, 08.00–24.00.', short: 'Setiap hari, 08.00–24.00.' },
     ],
-    cta: 'Jelajahi Menu',
-    altBuilding: 'Tampak depan MJA Coffee',
-    altEspresso: 'Mesin espresso MJA Coffee',
+    altPeople: 'Teman-teman berbagi kopi di MJA Coffee',
   },
 
   gallery: {
     eyebrow: '03 — Galeri',
     alts: [
-      'Barista MJA Coffee',
-      'Nasi ayam sambal',
-      'Bangunan MJA Coffee',
-      'Barista dan mesin espresso',
-      'Video cinematic MJA Coffee',
-    ],
+  'Dua teman mengobrol di MJA Coffee',
+  'Nasi ayam sambal',
+  'Barista MJA Coffee',
+  'Teman-teman berbagi minuman di satu meja',
+  'Perempuan memegang cup kopi MJA',
+  'Close-up kacamata dan hoodie merah',
+  'Dua sahabat tertawa bersama',
+  'Video cinematic MJA Coffee',
+],
   },
 
   instagram: {
@@ -153,4 +156,12 @@ export default {
       ],
     },
   },
+
+  footer: {
+  tagline: '{company} — kopi, teman, dan malam yang panjang di Bali.',
+  explore: 'Jelajahi',
+  contact: 'Kontak',
+  hours: 'Jam Buka',
+  openDays: 'Setiap hari',
+},
 }
