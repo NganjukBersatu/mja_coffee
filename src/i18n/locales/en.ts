@@ -30,25 +30,28 @@ export default {
     eyebrow: '01 — Our Story',
     headingStart: 'More than just',
     headingEm: 'a cup of coffee.',
-    body: "MJA was born from a love of coffee and the warm street life of Bali. Here, every cup is a reason to stay a little longer and meet the right people.",
+    body: 'MJA was born from a love of coffee and the warm street life of Bali. Here, every cup is a reason to stay a little longer and meet the right people, whether you live around the corner or flew in from the other side of the world.',
     features: [
-      { title: 'Honest brews', text: 'Simple, bold, and consistent.' },
-      { title: 'A cinematic vibe', text: 'Warm lights and slow nights.' },
+      { title: 'Honest brews', text: 'Simple, bold, and consistent.', short: 'Simple and bold.' },
+      { title: 'Cinematic nights', text: 'Warm lights and easy evenings.', short: 'Warm lights.' },
+      { title: 'All are welcome', text: 'Locals, expats, and travellers.', short: 'Locals and travellers.' },
+      { title: 'Open till midnight', text: 'Every day, 08.00–24.00.', short: 'Daily, 08.00–24.00.' },
     ],
-    cta: 'Explore the Menu',
-    altBuilding: 'Front view of MJA Coffee',
-    altEspresso: 'MJA Coffee espresso machine',
+    altPeople: 'Friends sharing coffee at MJA Coffee',
   },
 
   gallery: {
     eyebrow: '03 — Gallery',
     alts: [
-      'MJA Coffee barista',
-      'Chicken rice with sambal',
-      'The MJA Coffee building',
-      'Barista and espresso machine',
-      'MJA Coffee cinematic video',
-    ],
+  'Two friends talking at MJA Coffee',
+  'Chicken rice with sambal',
+  'MJA Coffee barista',
+  'Friends sharing drinks around a table',
+  'Woman holding an MJA coffee cup',
+  'Close-up of sunglasses and a red hoodie',
+  'Two friends laughing together',
+  'MJA Coffee cinematic video',
+],
   },
 
   instagram: {
@@ -135,4 +138,12 @@ export default {
       ],
     },
   },
+
+  footer: {
+  tagline: '{company} — coffee, good company, and long evenings in Bali.',
+  explore: 'Explore',
+  contact: 'Contact',
+  hours: 'Opening Hours',
+  openDays: 'Every day',
+},
 }
