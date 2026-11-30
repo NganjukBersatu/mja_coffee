@@ -45,6 +45,7 @@ const localizedItems = computed(
           {{ t(`menu.categories.${msgKey(category.key)}`) }}
         </button>
       </div>
+    </div>
 
   <!-- TAB KATEGORI (menempel di bawah navbar) -->
   <div class="sticky top-[76px] z-10 border-b border-line bg-night/90 backdrop-blur-md md:top-[92px]">
@@ -66,8 +67,9 @@ const localizedItems = computed(
         "
         @click="activeKey = category.key"
       >
+      </button>
         <PhotoCard
-          v-if="activeCategory.photo"
+          v-if="activeCategory?.photo"
           :src="activeCategory.photo.src"
           :alt="activeCategory.photo.alt"
           :position="activeCategory.photo.position"
