@@ -159,12 +159,4 @@ export default {
       ],
     },
   },
-
-  footer: {
-  tagline: '{company} — coffee, good company, and long evenings in Bali.',
-  explore: 'Explore',
-  contact: 'Contact',
-  hours: 'Opening Hours',
-  openDays: 'Every day',
-},
 }
