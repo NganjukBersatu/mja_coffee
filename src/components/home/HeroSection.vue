@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import heroPhoto from '@/assets/foto/hero.jpg'
+import heroPhoto from '@/assets/foto/hero.webp'
 
 const { t } = useI18n()
 </script>
