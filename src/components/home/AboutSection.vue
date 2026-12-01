@@ -4,10 +4,10 @@ import { useI18n } from 'vue-i18n'
 import { Coffee, Moon, Users, Clock } from 'lucide-vue-next'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { vReveal } from '@/directives/reveal'
-import aboutDesktop from '@/assets/foto/about1.png'
+import aboutDesktop from '@/assets/foto/about1.webp'
 // Foto portrait (4:5 atau 9:16) khusus mobile. Kalau belum ada,
-// sementara pakai file yang sama: import aboutMobile from '@/assets/foto/about.png'
-import aboutMobile from '@/assets/foto/about-mobile.png'
+// sementara pakai file yang sama: import aboutMobile from '@/assets/foto/about.webp'
+import aboutMobile from '@/assets/foto/about-mobile.webp'
 
 interface Feature {
   icon: Component
