@@ -2,10 +2,12 @@
 import { computed, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Coffee, Moon, Users, Clock } from 'lucide-vue-next'
-import PhotoCard from '@/components/ui/PhotoCard.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { vReveal } from '@/directives/reveal'
-import about from '@/assets/foto/about.png'
+import aboutDesktop from '@/assets/foto/about1.png'
+// Foto portrait (4:5 atau 9:16) khusus mobile. Kalau belum ada,
+// sementara pakai file yang sama: import aboutMobile from '@/assets/foto/about.png'
+import aboutMobile from '@/assets/foto/about-mobile.png'
 
 interface Feature {
   icon: Component
@@ -30,46 +32,79 @@ const features = computed<Feature[]>(() =>
 </script>
 
 <template>
-  <section id="tentang" class="bg-paper py-16 text-ink md:py-28">
-    <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-24">
-      <!-- Foto lengkung -->
-      <div v-reveal class="mx-auto w-full max-w-[300px] sm:max-w-[380px] md:max-w-[460px]">
-        <PhotoCard
-          :src="about"
-          :alt="t('about.altPeople')"
-          caption="My kind of people."
-          class="aspect-[4/5] w-full rounded-b-[4px] rounded-t-full border-8 border-paper shadow-[0_24px_50px_rgba(42,24,16,.3)]"
-        />
-      </div>
+  <section id="tentang" class="relative isolate overflow-hidden bg-ink text-paper">
+    <!-- Foto background: ganti sumber sesuai lebar layar -->
+    <picture class="absolute inset-0 -z-20">
+      <source media="(min-width: 768px)" :srcset="aboutDesktop" />
+      <img
+        :src="aboutMobile"
+        :alt="t('about.altPeople')"
+        class="size-full object-cover object-[60%_30%] md:object-center"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
 
+    <!-- Overlay: gelap dari bawah di mobile, dari kiri di desktop -->
+    <div
+      class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/75 to-ink/10 md:bg-gradient-to-r md:from-ink/95 md:via-ink/75 md:to-ink/5"
+      aria-hidden="true"
+    />
+    <div
+      class="absolute inset-0 -z-10 hidden bg-gradient-to-t from-ink/90 via-transparent to-transparent md:block"
+      aria-hidden="true"
+    />
+
+    <!-- Caption foto (desktop saja) -->
+    <p
+      class="absolute right-[max(1.5rem,6vw)] top-32 hidden font-serif text-2xl italic text-paper/90 md:block"
+    >
+      My kind of people.
+    </p>
+
+    <!-- Mobile: pb-24 mengangkat teks dari dasar section & menjauhkan dari tombol telepon.
+         Desktop (md:) tidak berubah -->
+    <div
+      class="wrap flex min-h-[640px] flex-col justify-end gap-6 pb-24 pt-14 md:min-h-[860px] md:justify-between md:gap-16 md:py-28"
+    >
       <!-- Teks -->
-      <div v-reveal>
-        <SectionHeading tone="light" :eyebrow="t('about.eyebrow')">
+      <div v-reveal class="max-w-[560px]">
+        <SectionHeading tone="dark" :eyebrow="t('about.eyebrow')">
           {{ t('about.headingStart') }} <em>{{ t('about.headingEm') }}</em>
         </SectionHeading>
 
-        <p class="mb-7 mt-4 max-w-[520px] text-[15px] leading-relaxed opacity-80 md:mb-9 md:mt-5 md:text-base">
+        <p class="mt-4 text-[15px] leading-relaxed text-paper/85 md:mt-5 md:text-[17px]">
           {{ t('about.body') }}
         </p>
-
-        <ul class="grid grid-cols-2 gap-3 md:gap-4">
-          <li
-            v-for="(feature, index) in features"
-            :key="index"
-            class="rounded-lg border border-ink/10 bg-ink/[.03] p-4"
-          >
-            <span class="mb-3 grid size-9 place-items-center rounded-full bg-copper/10 text-copper">
-              <component :is="feature.icon" class="size-[18px]" :stroke-width="1.7" aria-hidden="true" />
-            </span>
-            <b class="block text-sm font-semibold leading-snug md:text-[15px]">{{ feature.title }}</b>
-            <span class="mt-0.5 block text-[13px] leading-snug opacity-70">
-              <!-- Mobile: teks singkat. Tablet/desktop (mulai 768px): teks lengkap -->
-              <span class="md:hidden">{{ feature.short }}</span>
-              <span class="hidden md:inline">{{ feature.text }}</span>
-            </span>
-          </li>
-        </ul>
       </div>
+
+      <!-- Fitur: teks polos di mobile, kartu kaca buram di desktop -->
+      <ul v-reveal class="grid grid-cols-2 gap-x-4 gap-y-5 md:gap-4 lg:grid-cols-4">
+        <li
+          v-for="(feature, index) in features"
+          :key="index"
+          class="md:rounded-xl md:border md:border-paper/20 md:bg-paper/10 md:p-5 md:backdrop-blur-md"
+        >
+          <component
+            :is="feature.icon"
+            class="mb-2 size-5 text-copper md:mb-3"
+            :stroke-width="1.7"
+            aria-hidden="true"
+          />
+          <b
+            class="block text-sm font-semibold leading-snug [text-shadow:0_1px_8px_rgb(0_0_0/0.6)] md:text-base md:[text-shadow:none]"
+          >
+            {{ feature.title }}
+          </b>
+          <span
+            class="mt-1 block text-[12.5px] leading-snug text-paper/80 [text-shadow:0_1px_8px_rgb(0_0_0/0.6)] md:text-sm md:[text-shadow:none]"
+          >
+            <!-- Mobile: teks singkat. Tablet/desktop (mulai 768px): teks lengkap -->
+            <span class="md:hidden">{{ feature.short }}</span>
+            <span class="hidden md:inline">{{ feature.text }}</span>
+          </span>
+        </li>
+      </ul>
     </div>
   </section>
 </template>

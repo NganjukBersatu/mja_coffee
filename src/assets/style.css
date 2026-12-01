@@ -60,7 +60,7 @@
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[100rem] px-[clamp(1.25rem,5vw,4rem)]; }
+.wrap { @apply w-full px-[clamp(1.25rem,5vw,4rem)]; }
   .eyebrow { @apply text-xs uppercase tracking-[.3em]; }
 
   .btn {
